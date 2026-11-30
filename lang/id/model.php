@@ -12,6 +12,7 @@ return [
         'note' => 'Keterangan',
         'dispose' => 'Disposisi Surat',
         'attachment' => 'Lampiran',
+        'gdrive_link' => 'Link Gdrive (Alternatif)',
         'status' => [
             'all' => 'Semua',
             'disposed' => 'Ada Disposisi',
@@ -37,8 +38,8 @@ return [
     ],
     'user' => [
         'name' => 'Nama',
-        'email' => 'Surel',
-        'password' => 'Kata Sandi',
+        'email' => 'Username',
+        'password' => 'Password',
         'phone' => 'Nomor Telepon',
         'role' => 'Peran',
         'is_active' => 'Masih Aktif?',

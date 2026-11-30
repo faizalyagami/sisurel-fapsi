@@ -64,7 +64,7 @@ class IncomingLetterController extends Controller
             'since' => $request->since,
             'until' => $request->until,
             'filter' => $request->filter,
-            'config' => Config::pluck('value','code')->toArray(),
+            'config' => Config::pluck('value', 'code')->toArray(),
             'title' => $title,
         ]);
     }
@@ -100,7 +100,7 @@ class IncomingLetterController extends Controller
                 foreach ($request->attachments as $attachment) {
                     $extension = $attachment->getClientOriginalExtension();
                     if (!in_array($extension, ['png', 'jpg', 'jpeg', 'pdf'])) continue;
-                    $filename = time() . '-'. $attachment->getClientOriginalName();
+                    $filename = time() . '-' . $attachment->getClientOriginalName();
                     $filename = str_replace(' ', '-', $filename);
                     $attachment->storeAs('public/attachments', $filename);
                     Attachment::create([
@@ -128,7 +128,7 @@ class IncomingLetterController extends Controller
     public function show(Letter $incoming): View
     {
         return view('pages.transaction.incoming.show', [
-            'data' => $incoming->load(['classification', 'user', 'attachments']),
+            'data' => $incoming->load(['classification', 'user', 'editor', 'attachments.user']),
         ]);
     }
 
@@ -156,12 +156,15 @@ class IncomingLetterController extends Controller
     public function update(UpdateLetterRequest $request, Letter $incoming): RedirectResponse
     {
         try {
-            $incoming->update($request->validated());
+            $incoming->update(array_merge($request->validated(), [
+                'updated_by' => auth()->user()->id
+            ]));
+
             if ($request->hasFile('attachments')) {
                 foreach ($request->attachments as $attachment) {
                     $extension = $attachment->getClientOriginalExtension();
                     if (!in_array($extension, ['png', 'jpg', 'jpeg', 'pdf'])) continue;
-                    $filename = time() . '-'. $attachment->getClientOriginalName();
+                    $filename = time() . '-' . $attachment->getClientOriginalName();
                     $filename = str_replace(' ', '-', $filename);
                     $attachment->storeAs('public/attachments', $filename);
                     Attachment::create([

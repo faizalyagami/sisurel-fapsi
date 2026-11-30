@@ -23,10 +23,13 @@ return new class extends Migration
             $table->date('received_date')->nullable();
             $table->text('description')->nullable();
             $table->text('note')->nullable();
+            $table->string('gdrive_link')->nullable()->comment('Link Google Drive untuk surat');
             $table->string('type')->default('incoming')->comment('Surat Masuk (incoming)/Surat Keluar (outgoing)');
             $table->string('classification_code');
             $table->foreign('classification_code')->references('code')->on('classifications');
             $table->foreignId('user_id')->constrained('users')->cascadeOnUpdate();
+
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
     }
