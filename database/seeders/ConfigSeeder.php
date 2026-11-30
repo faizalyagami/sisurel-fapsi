@@ -38,11 +38,11 @@ class ConfigSeeder extends Seeder
             ],
             [
                 'code' => 'institution_phone',
-                'value' => '0818171172',
+                'value' => '0818744555',
             ],
             [
                 'code' => 'institution_email',
-                'value' => 'admin@admin.com',
+                'value' => 'fapsiunisba@gmail.com',
             ],
             [
                 'code' => 'language',

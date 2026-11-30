@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => 'Administrator',
             'email' => 'fapsiunisba@gmail.com',
-            'phone' => '08174882661',
+            'phone' => '0818744555',
             'password' => Hash::make('admin'),
             'role' => Role::ADMIN->status(),
         ]);
