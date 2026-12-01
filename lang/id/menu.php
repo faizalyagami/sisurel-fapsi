@@ -28,6 +28,7 @@ return [
         'menu' => 'Referensi',
         'classification' => 'Klasifikasi Surat',
         'status' => 'Status Surat',
+        'official' => 'Pejabat Struktural',
     ],
     'header' => [
         'main_menu' => 'Menu Utama',

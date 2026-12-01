@@ -18,14 +18,16 @@ class Disposition extends Model
         'note',
         'letter_status',
         'letter_id',
-        'user_id'
+        'user_id',
+        'official_id'
     ];
 
     protected $appends = [
         'formatted_due_date',
     ];
 
-    public function getFormattedDueDateAttribute(): string {
+    public function getFormattedDueDateAttribute(): string
+    {
         return Carbon::parse($this->due_date)->isoFormat('dddd, D MMMM YYYY');
     }
 
@@ -41,7 +43,7 @@ class Disposition extends Model
 
     public function scopeSearch($query, $search)
     {
-        return $query->when($search, function($query, $find) {
+        return $query->when($search, function ($query, $find) {
             return $query
                 ->orWhere('content', 'LIKE', '%' . $find . '%')
                 ->orWhere('to', 'LIKE', $find . '%');
@@ -87,5 +89,10 @@ class Disposition extends Model
     public function letter(): BelongsTo
     {
         return $this->belongsTo(Letter::class, 'letter_id', 'id');
+    }
+
+    public function official(): BelongsTo
+    {
+        return $this->belongsTo(Official::class);
     }
 }

@@ -44,6 +44,10 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('{letter}/disposition', \App\Http\Controllers\DispositionController::class)->except(['show']);
     });
 
+    Route::prefix('reference')->name('reference.')->group(function () {
+        Route::resource('official', \App\Http\Controllers\OfficialController::class)->except(['create', 'show', 'edit']);
+    });
+
     Route::prefix('agenda')->as('agenda.')->group(function () {
         Route::get('incoming', [\App\Http\Controllers\IncomingLetterController::class, 'agenda'])->name('incoming');
         Route::get('incoming/print', [\App\Http\Controllers\IncomingLetterController::class, 'print'])->name('incoming.print');
@@ -60,5 +64,4 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('classification', \App\Http\Controllers\ClassificationController::class)->except(['show', 'create', 'edit']);
         Route::resource('status', \App\Http\Controllers\LetterStatusController::class)->except(['show', 'create', 'edit']);
     });
-
 });

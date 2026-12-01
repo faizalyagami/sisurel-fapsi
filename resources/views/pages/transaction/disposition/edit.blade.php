@@ -1,8 +1,12 @@
 @extends('layout.main')
 
 @section('content')
-    <x-breadcrumb
-        :values="[__('menu.transaction.menu'), $letter->reference_number, __('menu.transaction.disposition_letter'), __('menu.general.edit')]">
+    <x-breadcrumb :values="[
+        __('menu.transaction.menu'),
+        $letter->reference_number,
+        __('menu.transaction.disposition_letter'),
+        __('menu.general.edit'),
+    ]">
     </x-breadcrumb>
 
     <div class="alert alert-primary alert-dismissible" role="alert">
@@ -17,22 +21,29 @@
             @method('PUT')
             <div class="card-body row">
                 <div class="col-sm-12 col-12 col-md-6 col-lg-6">
-                    <x-input-form name="to" :value="$data->to" :label="__('model.disposition.to')"/>
+                    <div class="mb-3">
+                        <label for="official_id" class="form-label">{{ __('model.disposition.to') }}</label>
+                        <select class="form-select" id="official_id" name="official_id" required>
+                            @foreach ($officials as $official)
+                                <option value="{{ $official->id }}" @selected(old('official_id', $data->official_id) == $official->id)>
+                                    {{ $official->position }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
                 <div class="col-sm-12 col-12 col-md-6 col-lg-6">
-                    <x-input-form name="due_date" :value="date('Y-m-d', strtotime($data->due_date))" :label="__('model.disposition.due_date')" type="date"/>
+                    <x-input-form name="due_date" :value="date('Y-m-d', strtotime($data->due_date))" :label="__('model.disposition.due_date')" type="date" />
                 </div>
                 <div class="col-sm-12 col-12 col-md-12 col-lg-12">
-                    <x-input-textarea-form name="content" :value="$data->content" :label="__('model.disposition.content')"/>
+                    <x-input-textarea-form name="content" :value="$data->content" :label="__('model.disposition.content')" />
                 </div>
                 <div class="col-sm-12 col-12 col-md-6 col-lg-4">
                     <div class="mb-3">
                         <label for="letter_status" class="form-label">{{ __('model.disposition.status') }}</label>
                         <select class="form-select" id="letter_status" name="letter_status">
-                            @foreach($statuses as $status)
-                                <option
-                                    value="{{ $status->id }}"
-                                    @selected(old('letter_status', $data->letter_status) == $status->id)>
+                            @foreach ($statuses as $status)
+                                <option value="{{ $status->id }}" @selected(old('letter_status', $data->letter_status) == $status->id)>
                                     {{ $status->status }}
                                 </option>
                             @endforeach
@@ -40,7 +51,7 @@
                     </div>
                 </div>
                 <div class="col-sm-12 col-12 col-md-6 col-lg-8">
-                    <x-input-form name="note" :value="$data->note ?? ''" :label="__('model.disposition.note')"/>
+                    <x-input-form name="note" :value="$data->note ?? ''" :label="__('model.disposition.note')" />
                 </div>
             </div>
             <div class="card-footer pt-0">
