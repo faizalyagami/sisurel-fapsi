@@ -24,6 +24,7 @@ class StoreDispositionRequest extends FormRequest
             'due_date' => __('model.disposition.due_date'),
             'letter_status' => __('model.disposition.status'),
             'note' => __('model.disposition.note'),
+            'official_id' => __('model.disposition.to'),
         ];
     }
 
@@ -35,7 +36,7 @@ class StoreDispositionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'to' => ['required'],
+            'official_id' => ['required', 'exists:officials,id'],
             'content' => ['required'],
             'due_date' => ['required'],
             'letter_status' => ['required'],
